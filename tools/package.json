@@ -1,0 +1,15 @@
+{
+  "name": "crack-santy-tools",
+  "private": true,
+  "description": "Build and QA tooling for the Crack Santy website (vendors three.js into /vendor, plus a headless-browser screenshot and interaction test harness). The website itself has no runtime dependencies.",
+  "scripts": {
+    "build:vendor": "node build-three.mjs",
+    "shoot": "node shoot.js",
+    "test": "node interact.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0",
+    "playwright": "^1.65.2"
+  }
+}
