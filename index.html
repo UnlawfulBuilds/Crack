@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Crack Santy — Pakistan's Crunchiest Namkeen</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FFC21A'/%3E%3Cstop offset='.5' stop-color='%23FF3B1F'/%3E%3Cstop offset='1' stop-color='%23FF3D9A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M36 10L18 36h13l-3 18 18-26H33l3-18z' fill='%23FFF6E9'/%3E%3C/svg%3E" />
+<meta name="description" content="Crack Santy — real Pakistani namkeen, fried fresh and seasoned with real spices. Once you crack, you can't stop." />
+<meta name="theme-color" content="#0A0412" />
+<link rel="stylesheet" href="fonts.css" />
+<link rel="stylesheet" href="styles.css" />
+<noscript><style>.reveal,.lines>span>span{opacity:1!important;transform:none!important}.preloader{display:none!important}</style></noscript>
+</head>
+<body class="is-loading">
+
+<!-- ================= PRELOADER ================= -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="pl-inner">
+    <div class="pl-logo"><span>CRACK</span><b>SANTY</b></div>
+    <div class="pl-bar"><i></i></div>
+  </div>
+</div>
+
+<!-- Brand film: a short launch sequence, shown once per visit and available to replay -->
+<section class="brand-film" id="brandFilm" aria-label="Crack Santy launch film" aria-hidden="true">
+  <button class="film-skip" id="filmSkip" type="button">Skip film <span>↗</span></button>
+  <div class="film-vignette"></div>
+  <div class="film-grain"></div>
+
+  <div class="film-scene scene-one">
+    <p class="film-eyebrow">Born in Pakistan</p>
+    <h2>Tea time was<br><em>too quiet.</em></h2>
+  </div>
+
+  <div class="film-ingredients" aria-hidden="true">
+    <i class="fi fi-papri p1"></i><i class="fi fi-papri p2"></i><i class="fi fi-papri p3"></i>
+    <i class="fi fi-sev s1"></i><i class="fi fi-sev s2"></i><i class="fi fi-sev s3"></i><i class="fi fi-sev s4"></i>
+    <i class="fi fi-peanut n1"></i><i class="fi fi-peanut n2"></i><i class="fi fi-peanut n3"></i>
+    <i class="fi fi-dal d1"></i><i class="fi fi-dal d2"></i><i class="fi fi-dal d3"></i><i class="fi fi-dal d4"></i>
+  </div>
+
+  <div class="film-scene scene-two">
+    <p>Sev. Papri. Peanuts. Dal.</p>
+    <h2>The whole<br><em>crunch.</em></h2>
+  </div>
+
+  <div class="film-pack" aria-hidden="true">
+    <div class="fp-shadow"></div>
+    <div class="fp-bag">
+      <div class="fp-seal"></div>
+      <span class="fp-brand">CRACK</span>
+      <strong>SANTY</strong>
+      <b>CLASSIC MIX</b>
+      <small>PAKISTANI CRUNCH · REAL MASALA</small>
+      <i class="fp-zig"></i>
+    </div>
+  </div>
+
+  <div class="film-scene scene-three">
+    <span>Introducing</span>
+    <h2>CRACK<br><em>SANTY</em></h2>
+    <p>Once you crack, you can’t stop.</p>
+  </div>
+  <div class="film-progress" aria-hidden="true"><i></i></div>
+</section>
+
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<!-- ================= COLOUR BACKDROP (behind everything) ================= -->
+<div class="backdrop" id="backdrop" aria-hidden="true">
+  <div class="bd bd-night">
+    <i class="aur a1"></i><i class="aur a2"></i><i class="aur a3"></i><i class="aur a4"></i>
+  </div>
+  <div class="bd bd-burst" id="bdBurst"></div>
+  <div class="curtain c-f0"></div>
+  <div class="curtain c-f1"></div>
+  <div class="curtain c-f2"></div>
+  <div class="curtain c-f3"></div>
+  <div class="curtain c-proc"></div>
+  <div class="curtain c-deal"></div>
+</div>
+
+<!-- ================= GIANT TYPE (behind the 3D) ================= -->
+<div class="ghost" aria-hidden="true">
+  <div class="g-badge" id="gBadge">
+    <svg viewBox="0 0 200 200">
+      <defs><path id="gCirc" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" /></defs>
+      <text><textPath href="#gCirc">ONCE YOU CRACK • YOU CAN'T STOP • CRACK SANTY • </textPath></text>
+    </svg>
+  </div>
+  <span class="g-word g-crack" id="gCrack">CRACK!</span>
+  <span class="g-word g-flav" id="gFlav">CLASSIC MIX</span>
+  <span class="g-word g-proc" id="gProc">CRUNCH</span>
+  <span class="g-word g-deal" id="gDeal">FAMILY</span>
+</div>
+
+<!-- ================= 3D STAGE ================= -->
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ================= ANNOUNCEMENT ================= -->
+<div class="announce">
+  <div class="announce-track">
+    <span>FREE DELIVERY OVER RS. 2,000</span><i></i>
+    <span>CASH ON DELIVERY NATIONWIDE</span><i></i>
+    <span>100% HALAL</span><i></i>
+    <span>MADE IN PAKISTAN</span><i></i>
+    <span>FRESH EVERY WEEK</span><i></i>
+    <span>FREE DELIVERY OVER RS. 2,000</span><i></i>
+    <span>CASH ON DELIVERY NATIONWIDE</span><i></i>
+    <span>100% HALAL</span><i></i>
+    <span>MADE IN PAKISTAN</span><i></i>
+    <span>FRESH EVERY WEEK</span><i></i>
+  </div>
+</div>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="nav-pill">
+    <a class="brand" href="#top" aria-label="Crack Santy home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 4 12 27h10l-3 17 17-25H25l5-15Z" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong>CRACK SANTY</strong>
+        <em>Once you crack, you can't stop</em>
+      </span>
+    </a>
+
+    <nav class="links" id="menu">
+      <a href="#products">Shop</a>
+      <a href="#flavours">Flavours</a>
+      <a href="#story">Our Story</a>
+      <a href="#reviews">Moments</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn sound-btn" id="soundToggle" aria-label="Toggle crunch sound" title="Sound: Off">
+        <span class="sound-ico" aria-hidden="true">🔇</span>
+      </button>
+      <button class="icon-btn" id="cartBtn" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="badge" id="cartCount">0</span>
+      </button>
+      <a class="btn btn-hot btn-sm magnetic" href="#products">Order Now</a>
+      <button class="icon-btn burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <nav>
+    <a href="#products"><span>Shop</span></a>
+    <a href="#flavours"><span>Flavours</span></a>
+    <a href="#story"><span>Our Story</span></a>
+    <a href="#reviews"><span>Moments</span></a>
+    <a href="#contact"><span>Contact</span></a>
+  </nav>
+  <p>Cash on delivery all across Pakistan</p>
+</div>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="pill hero-anim" style="--d:80ms"><i class="dot"></i> Freshly fried Pakistani namkeen</span>
+        <h1 class="hero-title slogan-title">
+          <span class="lines"><span><span>ONCE YOU</span></span></span>
+          <span class="lines"><span><span class="grad">CRACK,</span></span></span>
+          <span class="lines"><span><span>YOU CAN’T STOP.</span></span></span>
+        </h1>
+        <p class="lede hero-anim" style="--d:420ms">
+          A proper mix of crisp sev, roasted peanuts, papri and fried lentils —
+          seasoned with real chilli, turmeric and cumin. <strong>No mystery crunch.</strong>
+          Just the good stuff, sealed fresh.
+        </p>
+        <div class="hero-cta hero-anim" style="--d:540ms">
+          <a href="#products" class="btn btn-hot btn-lg magnetic">Shop Santy</a>
+          <a href="#crack" class="btn btn-ghost btn-lg" id="crackCta">
+            See what’s inside
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <button class="watch-film hero-anim" id="watchFilm" type="button" style="--d:610ms"><i>▶</i> Watch the launch film <span>00:09</span></button>
+        <button class="watch-film watch-tvc hero-anim" id="tvcBtn" type="button" style="--d:640ms"><i>▶</i> Watch the commercial <span>00:04</span></button>
+        <ul class="hero-stats hero-anim" style="--d:660ms">
+          <li><strong>REAL</strong><span>recognisable ingredients</span></li>
+          <li><strong>FRESH</strong><span>small-batch frying</span></li>
+          <li><strong>DESI</strong><span>made in Pakistan</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-stage" id="heroStage" aria-hidden="true">
+        <span class="stage-hint">Drag to spin</span>
+      </div>
+    </div>
+
+    <a class="scroll-hint" href="#crack" aria-label="Scroll to tear the pack open">
+      <span>Scroll to open the bag</span>
+      <i><b></b></i>
+    </a>
+  </section>
+
+  <!-- ================= THE CRACK (pinned) ================= -->
+  <section class="pin crack" id="crack">
+    <div class="stage" id="crackStage">
+      <div class="ing-callout" id="ingCallout" aria-live="polite" hidden>
+        <span class="ing-tag" id="ingTag">Ingredient</span>
+        <strong id="ingName">Crispy Papri</strong>
+        <p id="ingDesc">Stone-rolled, flash-fried until blistered and golden.</p>
+      </div>
+      <div class="ticker ticker-top" aria-hidden="true">
+        <div class="tk-track">
+          <span>CRISP SEV</span><i></i><span>ROASTED PEANUTS</span><i></i><span>GOLDEN PAPRI</span><i></i><span>CHANA DAL</span><i></i><span>RICE FLAKES</span><i></i><span>REAL MASALA</span><i></i>
+          <span>CRISP SEV</span><i></i><span>ROASTED PEANUTS</span><i></i><span>GOLDEN PAPRI</span><i></i><span>CHANA DAL</span><i></i><span>RICE FLAKES</span><i></i><span>REAL MASALA</span><i></i>
+        </div>
+      </div>
+
+      <div class="crack-hint" id="crackHint">
+        <span class="mouse"><i></i></span>
+        <span>Keep scrolling — tear it open</span>
+      </div>
+
+      <div class="shock" id="shock" aria-hidden="true"><i></i><i></i><i></i></div>
+
+      <div class="crack-copy">
+        <span class="crack-kicker">A closer look at the mix</span>
+        <h2 class="lines"><span><span>Real ingredients.</span></span> <span><span><em>Proper crunch.</em></span></span></h2>
+        <p>The top tears open like a real snack bag, revealing the mix inside — not abstract particles, but familiar pieces of sev, papri, lentils, peanuts and rice flakes.</p>
+        <ul class="ingredient-proof" aria-label="Ingredients shown in the animation">
+          <li><i class="ip-sev"></i><span>Crisp sev</span></li>
+          <li><i class="ip-peanut"></i><span>Peanuts</span></li>
+          <li><i class="ip-papri"></i><span>Papri</span></li>
+          <li><i class="ip-dal"></i><span>Chana dal</span></li>
+          <li><i class="ip-flake"></i><span>Rice flakes</span></li>
+        </ul>
+      </div>
+
+      <div class="ticker ticker-bottom" aria-hidden="true">
+        <div class="tk-track">
+          <span>ONCE YOU CRACK</span><i></i><span>YOU CAN’T STOP</span><i></i><span>PASS THE BOWL</span><i></i><span>POUR ANOTHER</span><i></i>
+          <span>ONCE YOU CRACK</span><i></i><span>YOU CAN’T STOP</span><i></i><span>PASS THE BOWL</span><i></i><span>POUR ANOTHER</span><i></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FLAVOURS (pinned) ================= -->
+  <section class="pin flavours" id="flavours">
+    <div class="stage" id="flavStage" data-flav="0">
+      <div class="flav-top">
+        <span class="flav-count"><b id="flavNum">01</b><i>/</i>04</span>
+        <div class="flav-dots" id="flavDots">
+          <button data-i="0" class="is-active" aria-label="Classic Mix"></button>
+          <button data-i="1" aria-label="Hot Chilli"></button>
+          <button data-i="2" aria-label="Mint Masala"></button>
+          <button data-i="3" aria-label="Sweet Papri"></button>
+        </div>
+      </div>
+
+      <div class="flav-panels">
+        <article class="flav is-active" data-i="0">
+          <span class="flav-tag">The original</span>
+          <h3>Classic<br/>Mix</h3>
+          <p>The original — dal sev, chevra, peanuts and papri in a masala balance that never misses.</p>
+          <div class="flav-meta">
+            <div class="heat" aria-label="Heat: mild">
+              <svg viewBox="0 0 24 24" class="on"><path d="M12.6 2c.5 3.2 4.4 5 4.4 9.7a5 5 0 0 1-10 0c0-1.7.8-3.1 1.8-4.3.2 1.5.9 2.4 1.8 2.8C10.3 7.3 11 4.4 12.6 2Z" fill="currentColor"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12.6 2c.5 3.2 4.4 5 4.4 9.7a5 5 0 0 1-10 0c0-1.7.8-3.1 1.8-4.3.2 1.5.9 2.4 1.8 2.8C10.3 7.3 11 4.4 12.6 2Z" fill="currentColor"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12.6 2c.5 3.2 4.4 5 4.4 9.7a5 5 0 0 1-10 0c0-1.7.8-3.1 1.8-4.3.2 1.5.9 2.4 1.8 2.8C10.3 7.3 11 4.4 12.6 2Z" fill="currentColor"/></svg>
+              <span>Mild</span>
+            </div>
+            <span class="flav-weight">200 g</span>
+          </div>
+          <div class="flav-buy">
+            <span class="flav-price">Rs. 260</span>
+            <button class="btn btn-ink add-btn" data-name="Santy Classic Mix" data-price="260" data-swatch="linear-gradient(160deg,#FFE44D,#FF9A0A)">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="flav" data-i="1">
+          <span class="flav-tag">Extra hot</span>
+          <h3>Hot<br/>Chilli</h3>
+          <p>Red chilli heat that hits first, then a warm masala finish. The bravest flavour in the range.</p>
+          <div class="flav-meta">
+            <div class="heat" aria-label="Heat: fiery">
+              <svg viewBox="0 0 24 24" class="on"><path d="M12.6 2c.5 3.2 4.4 5 4.4 9.7a5 5 0 0 1-10 0c0-1.7.8-3.1 1.8-4.3.2 1.5.9 2.4 1.8 2.8C10.3 7.3 11 4.4 12.6 2Z" fill="currentColor"/></svg>
+              <svg viewBox="0 0 24 24" class="on"><path d="M12.6 2c.5 3.2 4.4 5 4.4 9.7a5 5 0 0 1-10 0c0-1.7.8-3.1 1.8-4.3.2 1.5.9 2.4 1.8 2.8C10.3 7.3 11 4.4 12.6 2Z" fill="currentColor"/></svg>
+              <svg viewBox="0 0 24 24" class="on"><path d="M12.6 2c.5 3.2 4.4 5 4.4 9.7a5 5 0 0 1-10 0c0-1.7.8-3.1 1.8-4.3.2 1.5.9 2.4 1.8 2.8C10.3 7.3 11 4.4 12.6 2Z" fill="currentColor"/></svg>
+              <span>Fiery</span>
+            </div>
+            <span class="flav-weight">200 g</span>
+          </div>
+          <div class="flav-buy">
+            <span class="flav-price">Rs. 280</span>
+            <button class="btn btn-ink add-btn" data-name="Santy Hot Chilli" data-price="280" data-swatch="linear-gradient(160deg,#FF5B2E,#D4110C)">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="flav" data-i="2">
+          <span class="flav-tag">Fresh &amp; zesty</span>
+          <h3>Mint<br/>Masala</h3>
+          <p>Cool mint and green chilli meet flaky chevra. Fresh, zesty and gone in seconds.</p>
+          <div class="flav-meta">
+            <div class="heat" aria-label="Heat: zesty">
+              <svg viewBox="0 0 24 24" class="on"><path d="M12.6 2c.5 3.2 4.4 5 4.4 9.7a5 5 0 0 1-10 0c0-1.7.8-3.1 1.8-4.3.2 1.5.9 2.4 1.8 2.8C10.3 7.3 11 4.4 12.6 2Z" fill="currentColor"/></svg>
+              <svg viewBox="0 0 24 24" class="on"><path d="M12.6 2c.5 3.2 4.4 5 4.4 9.7a5 5 0 0 1-10 0c0-1.7.8-3.1 1.8-4.3.2 1.5.9 2.4 1.8 2.8C10.3 7.3 11 4.4 12.6 2Z" fill="currentColor"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12.6 2c.5 3.2 4.4 5 4.4 9.7a5 5 0 0 1-10 0c0-1.7.8-3.1 1.8-4.3.2 1.5.9 2.4 1.8 2.8C10.3 7.3 11 4.4 12.6 2Z" fill="currentColor"/></svg>
+              <span>Zesty</span>
+            </div>
+            <span class="flav-weight">200 g</span>
+          </div>
+          <div class="flav-buy">
+            <span class="flav-price">Rs. 250</span>
+            <button class="btn btn-ink add-btn" data-name="Santy Mint Masala" data-price="250" data-swatch="linear-gradient(160deg,#4DF5B0,#00A868)">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="flav" data-i="3">
+          <span class="flav-tag">Tea-time treat</span>
+          <h3>Sweet<br/>Papri</h3>
+          <p>Sugar, cardamom and ghee over a shattering papri base. Chai's best friend.</p>
+          <div class="flav-meta">
+            <div class="heat" aria-label="Heat: sweet">
+              <svg viewBox="0 0 24 24"><path d="M12.6 2c.5 3.2 4.4 5 4.4 9.7a5 5 0 0 1-10 0c0-1.7.8-3.1 1.8-4.3.2 1.5.9 2.4 1.8 2.8C10.3 7.3 11 4.4 12.6 2Z" fill="currentColor"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12.6 2c.5 3.2 4.4 5 4.4 9.7a5 5 0 0 1-10 0c0-1.7.8-3.1 1.8-4.3.2 1.5.9 2.4 1.8 2.8C10.3 7.3 11 4.4 12.6 2Z" fill="currentColor"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12.6 2c.5 3.2 4.4 5 4.4 9.7a5 5 0 0 1-10 0c0-1.7.8-3.1 1.8-4.3.2 1.5.9 2.4 1.8 2.8C10.3 7.3 11 4.4 12.6 2Z" fill="currentColor"/></svg>
+              <span>Sweet</span>
+            </div>
+            <span class="flav-weight">200 g</span>
+          </div>
+          <div class="flav-buy">
+            <span class="flav-price">Rs. 260</span>
+            <button class="btn btn-ink add-btn" data-name="Santy Sweet Papri" data-price="260" data-swatch="linear-gradient(160deg,#FF86C0,#EE2A80)">Add to cart</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="flav-hint">Scroll for more flavour</div>
+    </div>
+  </section>
+
+  <!-- ================= PRODUCTS ================= -->
+  <section class="section products" id="products">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow reveal">The range</span>
+          <h2 class="reveal lines"><span><span>Pick your</span></span> <span><span class="grad">crack</span></span></h2>
+        </div>
+        <div class="filters reveal" id="filters" style="--d:120ms">
+          <button class="chip is-active" data-filter="all">All</button>
+          <button class="chip" data-filter="sav">Savoury</button>
+          <button class="chip" data-filter="spicy">Spicy</button>
+          <button class="chip" data-filter="sweet">Sweet</button>
+          <button class="chip" data-filter="bundle">Bundles</button>
+        </div>
+      </div>
+
+      <div class="trust-strip reveal">
+        <span class="trust-pill">✓ 100% Halal</span>
+        <span class="trust-pill">⚡ 48h Fresh-Batch Guarantee</span>
+        <span class="trust-pill">🌿 Zero Artificial Preservatives</span>
+      </div>
+      <div class="grid" id="productGrid"><!-- injected by app.js --></div>
+
+    </div>
+  </section>
+
+  <!-- ================= HOW IT'S MADE ================= -->
+  <section class="section process" id="story">
+    <div class="wrap proc-grid">
+      <div class="proc-copy">
+        <span class="eyebrow reveal">How it's made</span>
+        <h2 class="reveal lines"><span><span>Four steps to</span></span> <span><span class="u">perfect crunch</span></span></h2>
+        <p class="lede reveal" style="--d:120ms">
+          Every batch of Santy is fried in small kettles so each piece keeps its snap.
+          We blend masala the old way — red chilli, turmeric, coriander, cumin, black
+          pepper and a pinch of salt that hits just right.
+        </p>
+
+        <div class="steps">
+          <article class="step reveal" data-reveal="flip" style="--d:0ms">
+            <span class="step-n">01</span>
+            <div class="step-ic"><svg viewBox="0 0 24 24"><path d="M12 21V9m0 0c0-3 2-5 5-5 0 3-2 5-5 5Zm0 0C12 6 10 4 7 4c0 3 2 5 5 5Zm0 5c0-2.5 1.8-4.2 4.5-4.2 0 2.5-1.8 4.2-4.5 4.2Zm0 0c0-2.5-1.8-4.2-4.5-4.2 0 2.5 1.8 4.2 4.5 4.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><h3>Select</h3><p>Quality lentils, gram flour and rice flour, hand-graded every single morning.</p></div>
+          </article>
+          <article class="step reveal" data-reveal="flip" style="--d:90ms">
+            <span class="step-n">02</span>
+            <div class="step-ic"><svg viewBox="0 0 24 24"><path d="M7 4h10l-1 4H8L7 4Zm1 4h8l1.2 10.2A2 2 0 0 1 15.2 20H8.8a2 2 0 0 1-2-1.8L8 8Zm2.5 4.5h3M10.5 15.5h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><h3>Season</h3><p>Ground masala blended in small batches — chilli, turmeric, ajwain, cumin.</p></div>
+          </article>
+          <article class="step reveal" data-reveal="flip" style="--d:180ms">
+            <span class="step-n">03</span>
+            <div class="step-ic"><svg viewBox="0 0 24 24"><path d="M3 10h18c0 4.4-4 8-9 8s-9-3.6-9-8Zm0 0-1.5-2M21 10l1.5-2M9 5.5c0-1 .8-1.4.8-2.4M14 5.5c0-1 .8-1.4.8-2.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><h3>Fry</h3><p>Low-slow then high-fast in pure oil for that shattering golden crunch.</p></div>
+          </article>
+          <article class="step reveal" data-reveal="flip" style="--d:270ms">
+            <span class="step-n">04</span>
+            <div class="step-ic"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4V8Zm0 0l8 4m0 0l8-4m-8 4v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><h3>Pack</h3><p>Sealed within 48 hours of leaving the kadai and shipped across Pakistan.</p></div>
+          </article>
+        </div>
+      </div>
+      <div class="proc-stage" id="procStage" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ================= DEAL ================= -->
+  <section class="section pairing" id="pairing">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Chai-Time Pairing Guide</span>
+        <h2>What’s in your cup?</h2>
+        <p class="sub">Pick your drink and we’ll match the crunch.</p>
+      </div>
+      <div class="pair-tabs" id="pairTabs" role="tablist">
+        <button class="pair-tab is-active" type="button" data-pair="karak">☕ Karak Chai</button>
+        <button class="pair-tab" type="button" data-pair="green">🍵 Green Tea / Kahwa</button>
+        <button class="pair-tab" type="button" data-pair="cold">🥤 Chilled Cold Drink</button>
+      </div>
+      <div class="pair-card" id="pairCard">
+        <div class="pair-info">
+          <span class="pair-badge" id="pairBadge">Best Match</span>
+          <h3 id="pairTitle">Santy Classic Mix</h3>
+          <p id="pairDesc">Rich, milky karak chai needs the balanced roasted peanuts, crisp dal sev and warm masala of Classic Mix.</p>
+        </div>
+        <button class="btn btn-hot" type="button" id="pairAddBtn">Add Classic Mix · Rs. 260</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section deal" id="bundles">
+    <div class="wrap deal-grid">
+      <div class="deal-copy">
+        <span class="pill light reveal"><i class="dot"></i> Limited offer</span>
+        <h2 class="reveal lines"><span><span>The</span></span> <span><span class="u">Family Tandoor</span></span> <span><span>Pack</span></span></h2>
+        <p class="lede light reveal" style="--d:120ms">
+          Six packs. Four flavours. One hungry household. Perfect for dawat nights,
+          Eid tables, or a chai break that needs backup.
+        </p>
+        <ul class="deal-list reveal" style="--d:200ms">
+          <li>2× Santy Classic Mix</li>
+          <li>1× Santy Hot Chilli</li>
+          <li>1× Santy Dal Moth</li>
+          <li>1× Santy Chevra</li>
+          <li>1× Santy Sweet Papri</li>
+        </ul>
+        <div class="deal-price reveal" style="--d:260ms">
+          <span class="old">Rs. 1,950</span>
+          <span class="new">Rs. 1,499</span>
+          <span class="save">SAVE RS. 451</span>
+        </div>
+        <button class="btn btn-cream btn-lg add-btn magnetic reveal" style="--d:320ms" data-name="Family Tandoor Pack (6 packs)" data-price="1499" data-swatch="linear-gradient(160deg,#3A1A66,#12061F)">Add to cart</button>
+      </div>
+      <div class="deal-stage" id="dealStage" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ================= REVIEWS ================= -->
+  <section class="section reviews-sec" id="reviews">
+    <div class="wrap">
+      <div class="sec-head center">
+        <div>
+          <span class="eyebrow reveal">Made for real life</span>
+          <h2 class="reveal lines"><span><span>There’s always a reason</span></span> <span><span class="grad">to crack one</span></span></h2>
+        </div>
+      </div>
+
+      <div class="reviews">
+        <article class="review reveal" data-reveal="spin" style="--d:0ms">
+          <div class="tilt">
+            <div class="stars"><span>Tasting note</span></div>
+            <p>The bowl that disappears before the chai gets cold. A balanced everyday mix of sev, papri, lentils and peanuts.</p>
+            <div class="rv-meta"><span class="avatar av1">01</span><div><strong>Chai break</strong><small>Classic Mix · balanced masala</small></div></div>
+            <span class="glare"></span>
+          </div>
+        </article>
+        <article class="review reveal" data-reveal="spin" style="--d:90ms">
+          <div class="tilt">
+            <div class="stars"><span>Tasting note</span></div>
+            <p>Turn up the chilli and keep a cold drink nearby. A louder, warmer crunch for people who mean it.</p>
+            <div class="rv-meta"><span class="avatar av2">02</span><div><strong>Late-night craving</strong><small>Hot Chilli · full heat</small></div></div>
+            <span class="glare"></span>
+          </div>
+        </article>
+        <article class="review reveal" data-reveal="spin" style="--d:180ms">
+          <div class="tilt">
+            <div class="stars"><span>Tasting note</span></div>
+            <p>Put the family pack in the middle and let everyone choose. Built for long tables, dawat nights and second helpings.</p>
+            <div class="rv-meta"><span class="avatar av3">03</span><div><strong>Dawat table</strong><small>Family Pack · four flavours</small></div></div>
+            <span class="glare"></span>
+          </div>
+        </article>
+        <article class="review reveal" data-reveal="spin" style="--d:270ms">
+          <div class="tilt">
+            <div class="stars"><span>Tasting note</span></div>
+            <p>Sweet papri beside savoury chevra. One pour, two moods — an easy crowd-pleaser for the whole house.</p>
+            <div class="rv-meta"><span class="avatar av4">04</span><div><strong>Family snack time</strong><small>Sweet + savoury · shareable</small></div></div>
+            <span class="glare"></span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SIGNUP ================= -->
+  <section class="section signup">
+    <div class="wrap">
+      <div class="signup-card reveal" data-reveal="scale">
+        <div class="su-copy">
+          <h2>Get Rs. 100 off your first order</h2>
+          <p>Join the Crack Santy list for new flavours, secret deals and a free delivery code.</p>
+        </div>
+        <form class="signup-form" id="signupForm" novalidate>
+          <input type="tel" inputmode="numeric" placeholder="03XX XXXXXXX" required aria-label="Phone number" />
+          <button class="btn btn-hot" type="submit">Send my code</button>
+        </form>
+        <p class="form-msg" id="formMsg" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer" id="contact">
+  <div class="wrap footer-grid">
+    <div class="f-brand">
+      <a class="brand" href="#top">
+        <span class="brand-mark">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 4 12 27h10l-3 17 17-25H25l5-15Z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-text"><strong>CRACK SANTY</strong><em>Once you crack, you can't stop</em></span>
+      </a>
+      <p>Real Pakistani namkeen with visible ingredients, small-batch crunch and masala that tastes like it should.</p>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8.5V7a1.5 1.5 0 0 1 1.5-1.5H17V3h-2.5A4.5 4.5 0 0 0 10 7.5v1H8v3h2v9h4v-9h2.5l.5-3H14Z" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M15 3h3a5 5 0 0 0 4 4v3a8 8 0 0 1-4-1.2V15a6 6 0 1 1-6-6c.3 0 .7 0 1 .1v3.2A2.8 2.8 0 1 0 15 15V3Z" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Zm4.8 12.3c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.7-4.4-3.9-.1-.2-1-1.4-1-2.6 0-1.3.6-1.9.9-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.5-.3.3c-.1.1-.3.3-.1.6.2.3.7 1.1 1.4 1.8 1 1 1.8 1.3 2.1 1.4.3.2.4.1.6-.1l.8-1c.2-.2.3-.2.6-.1l2 1c.3.1.5.2.6.3.1.2.1.7-.1 1.3Z" fill="currentColor"/></svg></a>
+      </div>
+    </div>
+
+    <div class="f-col">
+      <h4>Shop</h4>
+      <a href="#products">All Products</a>
+      <a href="#flavours">Classic Mix</a>
+      <a href="#flavours">Hot Chilli</a>
+      <a href="#flavours">Mint Masala</a>
+      <a href="#bundles">Family Packs</a>
+    </div>
+
+    <div class="f-col">
+      <h4>Company</h4>
+      <a href="#story">Our Story</a>
+      <a href="#story">How We Make Santy</a>
+      <a href="#reviews">Moments</a>
+      <a href="#contact">Become a Distributor</a>
+      <a href="#contact">Wholesale Enquiries</a>
+    </div>
+
+    <div class="f-col">
+      <h4>Help</h4>
+      <a href="#contact">Contact Us</a>
+      <a href="#contact">Delivery Info</a>
+      <a href="#contact">Returns &amp; Refunds</a>
+      <a href="#contact">FAQ</a>
+    </div>
+
+    <div class="f-col f-contact">
+      <h4>Order on WhatsApp</h4>
+      <a class="f-phone" href="tel:+923001234567">+92 300 1234567</a>
+      <a class="f-phone" href="tel:+923421234567">+92 342 1234567</a>
+      <p class="f-addr">
+        Plot 14, Small Industrial Estate,<br/>
+        SITE Area, Karachi, Pakistan
+      </p>
+      <p class="f-hours">Mon–Sat · 9:00 AM – 8:00 PM</p>
+    </div>
+  </div>
+
+  <div class="wrap footer-word" aria-hidden="true">
+    <span>CRACK</span> <span>SANTY</span>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <p>© 2026 Crack Santy Foods (Pvt) Ltd. All rights reserved.</p>
+    <p class="f-note">Fried fresh in Karachi every week · Cash on delivery nationwide</p>
+  </div>
+</footer>
+
+<!-- ================= CART DRAWER ================= -->
+<div class="overlay" id="overlay"></div>
+<aside class="cart" id="cart" aria-label="Shopping cart">
+  <div class="cart-head">
+    <h3>Your Cart</h3>
+    <button class="icon-btn" id="closeCart" aria-label="Close cart">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="cart-body" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Subtotal</span><strong id="cartTotal">Rs. 0</strong></div>
+    <p class="cart-note">Delivery calculated at checkout · Cash on Delivery available</p>
+    <div class="cart-upsell" id="cartUpsell"></div>
+    <button class="btn btn-hot btn-lg btn-block" id="checkoutBtn">Checkout via WhatsApp</button>
+    <button class="btn btn-ghost btn-block" id="clearCart">Clear cart</button>
+  </div>
+</aside>
+
+<!-- ================= CHECKOUT SHEET ================= -->
+<aside class="sheet" id="checkout" aria-label="Checkout" aria-hidden="true">
+  <div class="sheet-head">
+    <div class="sheet-title">
+      <span class="sheet-kicker">Cash on Delivery · Nationwide</span>
+      <h3>Checkout</h3>
+    </div>
+    <button class="icon-btn" id="closeCheckout" aria-label="Close checkout">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <div class="sheet-body">
+    <section class="ck-sum">
+      <h4>Your order</h4>
+      <ul class="ck-items" id="ckItems"></ul>
+      <div class="ck-lines">
+        <div><span>Subtotal</span><b id="ckSubtotal">Rs. 0</b></div>
+        <div><span>Delivery</span><b id="ckDelivery">Rs. 0</b></div>
+        <div class="ck-grand"><span>Total</span><b id="ckTotal">Rs. 0</b></div>
+      </div>
+      <p class="ck-free" id="ckFree"></p>
+    </section>
+
+    <form class="ck-form" id="ckForm" novalidate>
+      <label class="ck-field">
+        <span>Full name</span>
+        <input id="ckName" type="text" autocomplete="name" placeholder="Ayesha Khan" required />
+      </label>
+      <label class="ck-field">
+        <span>WhatsApp number</span>
+        <input id="ckPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="03XX XXXXXXX" required />
+      </label>
+      <label class="ck-field ck-wide">
+        <span>Delivery address</span>
+        <textarea id="ckAddr" rows="3" autocomplete="street-address" placeholder="House / street / area" required></textarea>
+      </label>
+      <label class="ck-field">
+        <span>City</span>
+        <input id="ckCity" type="text" autocomplete="address-level2" placeholder="Lahore" required />
+      </label>
+      <div class="ck-pay">
+        <span class="ck-label">Payment method</span>
+        <label class="ck-radio">
+          <input type="radio" name="pay" value="cod" checked />
+          <span>Cash on Delivery<small>Pay the rider when your Santy arrives</small></span>
+        </label>
+        <label class="ck-radio">
+          <input type="radio" name="pay" value="online" />
+          <span>Advance payment<small>Pay online first — we confirm by phone</small></span>
+        </label>
+      </div>
+      <p class="ck-err" id="ckErr" role="alert"></p>
+    </form>
+  </div>
+
+  <div class="sheet-foot">
+    <button class="btn btn-hot btn-lg btn-block" id="ckSend">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="ck-ico"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 9.4c.4 2.6 2.6 4.8 5.2 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      Send order on WhatsApp
+    </button>
+    <button class="btn btn-ghost btn-block" id="ckCopy">Copy order details</button>
+    <p class="ck-note">No advance payment needed — we confirm every order on WhatsApp before dispatch.</p>
+  </div>
+
+  <div class="sheet-done" id="ckDone">
+    <span class="ck-tick" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <h3>Order request sent</h3>
+    <p id="ckDoneMsg"></p>
+    <button class="btn btn-cream btn-block" id="ckDoneClose">Back to the shop</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+  <div class="mobile-cart-bar" id="mobileCartBar" hidden>
+    <div class="mcb-info"><strong id="mcbCount">0 items</strong><span id="mcbTotal">Rs. 0</span></div>
+    <button class="btn btn-hot" type="button" id="mcbBtn">Order Now</button>
+  </div>
+
+  <div class="tvc-modal" id="tvcModal" hidden aria-modal="true" role="dialog" aria-label="Crack Santy Commercial">
+    <button class="tvc-close" id="tvcClose" type="button" aria-label="Close commercial">✕ Skip</button>
+    <div class="tvc-stage">
+      <div class="tvc-pack" id="tvcPack"><span>CRACK<br>SANTY</span></div>
+      <div class="tvc-layers" id="tvcLayers">
+        <span class="tvc-chip c1">Golden Sev</span>
+        <span class="tvc-chip c2">Blistered Papri</span>
+        <span class="tvc-chip c3">Roasted Peanuts</span>
+        <span class="tvc-chip c4">Real Masala</span>
+      </div>
+      <div class="tvc-tagline" id="tvcTagline">Once you Crack, you can’t stop.</div>
+    </div>
+    <button class="btn btn-ghost tvc-replay" id="tvcReplay" type="button" hidden>↻ Replay</button>
+  </div>
+
+<script src="data.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
